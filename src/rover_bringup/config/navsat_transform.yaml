@@ -1,0 +1,50 @@
+# NavSat Transform Configuration
+# ================================
+#
+# Converts GPS (lat/lon) to local coordinates (x/y) using UTM projection.
+# Outputs odometry that can be fused by the EKF.
+#
+# This node bridges the gap between GPS (global coordinates) and
+# the local navigation frame that Nav2 uses.
+#
+# Reference: https://docs.ros.org/en/humble/p/robot_localization/
+
+navsat_transform:
+  ros__parameters:
+    # Frequency
+    frequency: 30.0
+    
+    # Wait for valid datum before transforming
+    wait_for_datum: false
+    
+    # If true, will get datum from parameter. If false, uses first GPS fix.
+    use_manual_datum: false
+    # datum: [38.4063, -110.7920, 0.0]  # lat, lon, alt for Hanksville
+    
+    # Delay (sec) before using GPS data - allows other sensors to initialize
+    delay: 3.0
+    
+    # Use odometry yaw rather than IMU for orientation
+    # Set true if IMU magnetometer is unreliable
+    use_odometry_yaw: false
+    
+    # If true, will publish the transform from world_frame to utm
+    publish_filtered_gps: true
+    
+    # If true, broadcasts tf from odom to utm
+    broadcast_utm_transform: true
+    broadcast_utm_transform_as_parent_frame: false
+    
+    # Transform timeout
+    transform_timeout: 0.5
+    
+    # Zero altitude (we don't care about Z for ground rover)
+    zero_altitude: true
+    
+    # Magnetic declination correction (radians)
+    # For Hanksville, Utah area: ~11° East = 0.192 rad
+    # For Singapore: ~0.2° West = -0.003 rad
+    magnetic_declination_radians: 0.0
+    
+    # Yaw offset if IMU is not aligned with robot
+    yaw_offset: 0.0

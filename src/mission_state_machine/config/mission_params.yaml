@@ -1,0 +1,43 @@
+# Mission State Machine Configuration
+# =====================================
+# 
+# AutoNav mission parameters for URC 2026
+# 
+# Author: Siddhant (NUS Mars Rover)
+
+mission_state_machine:
+  ros__parameters:
+    # Waypoints file path
+    waypoints_file: ""  # Set via launch argument
+    
+    # Timing parameters
+    mission_timeout: 3600.0     # 1 hour max mission time (sec)
+    signal_duration: 5.0        # Stop for 5 sec when detection (URC rule)
+    search_timeout: 60.0        # Max time to search at each waypoint
+    
+    # Recovery parameters
+    max_recovery_attempts: 3    # Max failures before skipping waypoint
+    recovery_delay: 3.0         # Pause before retry
+    
+    # Navigation parameters
+    nav_goal_tolerance: 1.0     # meters - how close is "arrived"
+    search_rotation_speed: 0.35
+    settle_linear_velocity_threshold: 0.05
+    settle_angular_velocity_threshold: 0.10
+    settle_duration_sec: 0.5
+    settle_timeout_sec: 3.0
+    disable_navigation_for_testing: false
+    cmd_vel_topic: cmd_vel
+    odom_topic: odometry/local
+    
+led_controller:
+  ros__parameters:
+    # Hardware settings
+    use_gpio: false             # Set true on Jetson
+    gpio_red: 12
+    gpio_green: 13
+    gpio_blue: 18
+    
+    # Blink settings
+    blink_enabled: true
+    blink_rate: 2.0             # Hz

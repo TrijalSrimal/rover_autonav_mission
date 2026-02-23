@@ -1,0 +1,50 @@
+# Swerve Drive Controller Configuration
+# URC 2026 Mars Rover
+# 
+# Measurements from Chassis Team (Feb 2026)
+#
+# Hardware Configuration:
+#   - 4 independent wheel motors
+#   - 2 diagonal servo pairs (FL+RR on same PWM, FR+RL on same PWM)
+#   - Servo range: ±90° (±π/2 radians)
+
+swerve_drive_controller:
+  ros__parameters:
+    # Rover geometry (in meters)
+    # Measured from actual chassis CAD
+    wheelbase: 0.844        # 844.34mm - front-to-rear axle centers
+    track_width: 0.589      # 589.41mm - left-to-right wheel centers
+    wheel_radius: 0.106     # 105.8mm outer radius (along treads)
+    
+    # Speed limits
+    max_wheel_speed: 2.0    # 2 m/s max linear speed
+    max_steering_rate: 2.0  # Max steering angular velocity (rad/s)
+    
+    # Diagonal pairing (hardware constraint)
+    diagonal_pairing: true       # FL+RR share servo, FR+RL share servo
+    servo_half_range: 1.5708     # π/2 radians = 90°
+    servo_center_offset_deg: 135.0  # Hardware: 0 rad (straight) = 135° on servo
+    
+    # Control parameters
+    publish_rate: 50.0      # Control loop frequency (Hz)
+    cmd_vel_timeout: 0.5    # Stop if no cmd_vel for this long (s)
+    
+    # Output configuration
+    publish_individual_topics: true  # Publish per-wheel velocity topics
+
+swerve_odometry:
+  ros__parameters:
+    # Must match controller geometry
+    wheelbase: 0.844
+    track_width: 0.589
+    wheel_radius: 0.106
+    
+    # Frame IDs
+    odom_frame: "odom"
+    base_frame: "base_link"
+    
+    # TF publishing
+    publish_tf: true
+    publish_rate: 50.0
+    wheel_velocity_topic: wheel_velocities
+    steering_angle_topic: steering_angles

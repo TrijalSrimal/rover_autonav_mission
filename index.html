@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rover Autonomy — Codebase Walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c2333;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--orange:#d29922;--red:#f85149;--purple:#bc8cff;--cyan:#39d353;--pink:#f778ba;--grad1:#58a6ff;--grad2:#bc8cff}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{position:relative;padding:80px 20px 60px;text-align:center;overflow:hidden;background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#1a1e2e 100%)}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(88,166,255,.07) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(188,140,255,.07) 0%,transparent 50%);animation:pulse 8s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.05)}}
+.hero h1{font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;margin-bottom:12px}
+.hero .subtitle{font-size:1.15rem;color:var(--text-muted);position:relative;max-width:700px;margin:0 auto 24px}
+.badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;border:1px solid var(--border);background:var(--surface)}
+.badge .dot{width:8px;height:8px;border-radius:50%}
+
+/* Container */
+.container{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+
+/* Section titles */
+.section-title{font-size:1.5rem;font-weight:700;margin:48px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.section-title .icon{font-size:1.3rem}
+
+/* Stats grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:32px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:transform .2s,border-color .2s}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.stat-card .num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--grad1),var(--grad2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-card .label{font-size:.82rem;color:var(--text-muted);margin-top:4px}
+
+/* Package cards */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pkg-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;transition:border-color .2s,box-shadow .2s}
+.pkg-card:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(88,166,255,.08)}
+.pkg-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.pkg-card .lang{font-size:.72rem;padding:2px 8px;border-radius:10px;font-weight:600;background:var(--surface2);color:var(--text-muted)}
+.pkg-card p{font-size:.88rem;color:var(--text-muted);margin-bottom:12px}
+.pkg-card .file-list{list-style:none;font-size:.82rem;font-family:'JetBrains Mono',monospace}
+.pkg-card .file-list li{padding:3px 0;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+.pkg-card .file-list li::before{content:'📄';font-size:.75rem}
+.pkg-card .file-list li.dir::before{content:'📁'}
+
+/* Architecture diagram */
+.arch-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;overflow-x:auto;margin-bottom:20px}
+.arch-box pre{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text);line-height:1.7;white-space:pre}
+
+/* State machine */
+.fsm-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:20px}
+.fsm-table th{background:var(--surface2);padding:10px 14px;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+.fsm-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.fsm-table tr:hover td{background:var(--surface)}
+.state-badge{padding:3px 10px;border-radius:8px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.s-idle{background:rgba(139,148,158,.15);color:var(--text-muted)}
+.s-nav{background:rgba(88,166,255,.15);color:var(--accent)}
+.s-search{background:rgba(210,153,34,.15);color:var(--orange)}
+.s-signal{background:rgba(188,140,255,.15);color:var(--purple)}
+.s-recover{background:rgba(248,81,73,.15);color:var(--red)}
+.s-check{background:rgba(57,211,83,.15);color:var(--cyan)}
+.s-complete{background:rgba(63,185,80,.15);color:var(--green)}
+.s-estop{background:rgba(248,81,73,.25);color:var(--red)}
+
+/* Topics table */
+.topic-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-bottom:20px}
+.topic-table th{background:var(--surface2);padding:8px 12px;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+.topic-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+.topic-table tr:hover td{background:var(--surface)}
+
+/* Info boxes */
+.info-box{background:var(--surface);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:16px 20px;margin:16px 0;font-size:.88rem}
+.info-box.warn{border-left-color:var(--orange)}
+.info-box.success{border-left-color:var(--green)}
+.info-box strong{color:var(--text)}
+
+/* Tree */
+.tree{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;line-height:1.8;overflow-x:auto;white-space:pre;color:var(--text-muted)}
+.tree .dir-name{color:var(--accent);font-weight:600}
+.tree .file-name{color:var(--text)}
+
+/* Footer */
+footer{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:.82rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>🚀 Rover Autonomy Stack</h1>
+  <p class="subtitle">NUS Mars Rover — URC 2026 Autonomous Navigation System<br>A complete ROS 2 stack for GPS waypoint navigation, computer vision, and search-and-rescue missions</p>
+  <div class="badge-row">
+    <span class="badge"><span class="dot" style="background:var(--green)"></span>ROS 2 Humble</span>
+    <span class="badge"><span class="dot" style="background:var(--accent)"></span>Python & C++</span>
+    <span class="badge"><span class="dot" style="background:var(--purple)"></span>Nav2 + GPS</span>
+    <span class="badge"><span class="dot" style="background:var(--orange)"></span>YOLO + ArUco</span>
+    <span class="badge"><span class="dot" style="background:var(--pink)"></span>Swerve Drive</span>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- Stats -->
+<h2 class="section-title"><span class="icon">📊</span> At a Glance</h2>
+<div class="stats">
+  <div class="stat-card"><div class="num">9</div><div class="label">ROS 2 Packages</div></div>
+  <div class="stat-card"><div class="num">77</div><div class="label">Source Files</div></div>
+  <div class="stat-card"><div class="num">8</div><div class="label">Mission States</div></div>
+  <div class="stat-card"><div class="num">4</div><div class="label">Swerve Wheels</div></div>
+  <div class="stat-card"><div class="num">7</div><div class="label">GPS Waypoints</div></div>
+  <div class="stat-card"><div class="num">3</div><div class="label">Test Suites</div></div>
+</div>
+
+<!-- Project tree -->
+<h2 class="section-title"><span class="icon">🌳</span> Project Structure</h2>
+<div class="tree"><span class="dir-name">Rover_Autonomy-main/</span>
+├── <span class="file-name">README.md</span>
+├── <span class="file-name">main.usd</span>                         <span style="color:var(--text-muted)">← Isaac Sim scene</span>
+├── <span class="dir-name">src/</span>
+│   ├── <span class="dir-name">rover_autonomy/</span>                <span style="color:var(--text-muted)">← Core bringup (URDF, EKF, Nav2)</span>
+│   ├── <span class="dir-name">rover_bringup/</span>                 <span style="color:var(--text-muted)">← Full-system orchestration</span>
+│   ├── <span class="dir-name">swerve_drive_controller/</span>       <span style="color:var(--text-muted)">← 4-wheel swerve kinematics</span>
+│   ├── <span class="dir-name">mission_state_machine/</span>         <span style="color:var(--text-muted)">← SAR mission FSM + LED</span>
+│   ├── <span class="dir-name">eugene_cv_codes/</span>               <span style="color:var(--text-muted)">← YOLO + ArUco perception</span>
+│   ├── <span class="dir-name">nav2_gps_waypoint_follower_demo/</span><span style="color:var(--text-muted)">← GPS Nav2 integration</span>
+│   ├── <span class="dir-name">nav2_bringup_copy/</span>             <span style="color:var(--text-muted)">← Portable Nav2 bringup fork</span>
+│   ├── <span class="dir-name">navigation2/</span>                   <span style="color:var(--text-muted)">← COLCON_IGNORE marker</span>
+│   └── <span class="dir-name">zed-ros2-wrapper/</span>             <span style="color:var(--text-muted)">← ZED stereo camera driver</span>
+└── <span class="dir-name">tests/</span>
+    ├── <span class="file-name">test_mission_transitions.py</span>
+    ├── <span class="file-name">test_sar_static_integration.py</span>
+    └── <span class="file-name">test_swerve_kinematics.py</span></div>
+
+<!-- System Architecture -->
+<h2 class="section-title"><span class="icon">🏗️</span> System Architecture</h2>
+<div class="arch-box"><pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                      FULL SYSTEM LAUNCH                             │
+│                  (rover_bringup/full_system.launch.py)               │
+├────────────┬──────────────┬──────────────┬──────────────┬───────────┤
+│            │              │              │              │           │
+│  ┌─────────▼────────┐  ┌─▼───────────┐  │  ┌──────────▼────────┐  │
+│  │  SWERVE DRIVE    │  │  LOCALIZATION│  │  │   PERCEPTION      │  │
+│  │  CONTROLLER      │  │             │  │  │   (eugene_cv_codes)│  │
+│  │                  │  │ EKF Local   │  │  │                   │  │
+│  │  cmd_vel ──►     │  │ EKF Global  │  │  │ ZED Camera ──►    │  │
+│  │  Inv Kinematics  │  │ NavSat Xfm  │  │  │ YOLO Detection    │  │
+│  │  ──► wheel_vel   │  │             │  │  │ ArUco Detection   │  │
+│  │  ──► steer_ang   │  │ GPS+IMU+Odom│  │  │ ──► /detection    │  │
+│  │                  │  │ ──►odometry │  │  │                   │  │
+│  │  Fwd Kinematics  │  │             │  │  └──────────┬────────┘  │
+│  │  ──► /odom       │  └─────────────┘  │             │           │
+│  └──────────────────┘                   │  ┌──────────▼────────┐  │
+│                                         │  │ MISSION STATE     │  │
+│  ┌──────────────────────────────────┐   │  │ MACHINE           │  │
+│  │  NAV2 STACK                      │   │  │                   │  │
+│  │  (nav2_gps_waypoint_follower)    │   │  │ IDLE → NAVIGATE   │  │
+│  │                                  │◄──┤  │ → SEARCH → SIGNAL │  │
+│  │  GPS Waypoint Following          │   │  │ → CHECK → COMPLETE│  │
+│  │  DWB Local Planner              │   │  │                   │  │
+│  │  NavFn Global Planner           │   │  │ ──► /led_command  │  │
+│  │  Voxel Costmap (ZED PointCloud) │   │  │ ──► /cmd_vel      │  │
+│  │  Behavior Recovery (Spin/Back)  │   │  │ ──► /mission_status│  │
+│  └──────────────────────────────────┘   │  └───────────────────┘  │
+│                                         │                         │
+│  ┌──────────────────────────────────┐   │  ┌───────────────────┐  │
+│  │  ROBOT STATE PUBLISHER           │   │  │  LED CONTROLLER   │  │
+│  │  rover.urdf (6-wheel rocker-     │   │  │  Jetson GPIO /    │  │
+│  │  bogie + ZED + IMU + GPS)        │   │  │  Simulation mode  │  │
+│  └──────────────────────────────────┘   │  └───────────────────┘  │
+└─────────────────────────────────────────────────────────────────────┘
+</pre></div>
+
+<!-- Packages -->
+<h2 class="section-title"><span class="icon">📦</span> Package Breakdown</h2>
+<div class="pkg-grid">
+
+<div class="pkg-card">
+  <h3>🤖 swerve_drive_controller <span class="lang">Python</span></h3>
+  <p>4-wheel independent-steering swerve drive. Converts <code>cmd_vel</code> → individual wheel velocities & steering angles using inverse kinematics, and computes odometry via forward kinematics (least-squares).</p>
+  <ul class="file-list">
+    <li><strong>kinematics.py</strong> — Inverse/forward kinematics, angle optimization</li>
+    <li><strong>swerve_controller_node.py</strong> — ROS 2 cmd_vel → wheel commands</li>
+    <li><strong>odometry_node.py</strong> — Wheel feedback → /odom + TF broadcast</li>
+    <li class="dir"><strong>config/swerve_params.yaml</strong> — Wheelbase & track geometry</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>🧠 mission_state_machine <span class="lang">Python</span></h3>
+  <p>8-state finite state machine for SAR autonomous missions. Manages GPS waypoint navigation, in-place search rotation, object signaling (5s stop per URC rules), recovery retries, and emergency stop.</p>
+  <ul class="file-list">
+    <li><strong>states.py</strong> — MissionState enum, Waypoint/MissionContext dataclasses, transition table</li>
+    <li><strong>mission_node.py</strong> — ROS 2 FSM node (492 lines), Nav2 action client, settle logic</li>
+    <li><strong>led_controller.py</strong> — Jetson GPIO LED control (RED/BLUE/GREEN per URC rules)</li>
+    <li class="dir"><strong>config/waypoints.yaml</strong> — 7 GPS waypoints (Hanksville, UT)</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>👁️ eugene_cv_codes <span class="lang">Python</span></h3>
+  <p>Hybrid detection pipeline combining YOLO object detection (mallet/bottle) with OpenCV ArUco marker detection. Publishes to <code>/detection</code> topic consumed by the mission FSM.</p>
+  <ul class="file-list">
+    <li><strong>detector_node.py</strong> — YOLO + ArUco fusion with cooldown throttling</li>
+    <li><strong>zed_image_capture.py</strong> — Single-frame ZED capture utility</li>
+    <li><strong>zed_open.py</strong> — Live ZED RGB+depth visualization</li>
+    <li class="dir"><strong>models/</strong> — YOLO weights (best.pt, not committed)</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>🗺️ rover_autonomy <span class="lang">C++ / XML</span></h3>
+  <p>Core bringup package with the rover URDF (6-wheel rocker-bogie with ZED camera, IMU, GPS links), dual EKF localization config, and Nav2 3D parameters using ZED point clouds for costmaps.</p>
+  <ul class="file-list">
+    <li><strong>urdf/rover.urdf</strong> — Full 6-wheel rocker-bogie kinematic model (1128 lines)</li>
+    <li><strong>config/dual_ekf_navsat.yaml</strong> — Local + global EKF + NavSat transform</li>
+    <li><strong>config/nav2_params_3d.yaml</strong> — Nav2 with voxel costmap from ZED</li>
+    <li><strong>launch/rover_bringup.launch.py</strong> — Legacy differential launch</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>🚀 rover_bringup <span class="lang">Python / Bash</span></h3>
+  <p>Canonical full-system launch orchestrator. Brings up all subsystems with timed delays: swerve → localization → Nav2 → perception → mission FSM. Includes test scripts and runbook.</p>
+  <ul class="file-list">
+    <li><strong>launch/full_system.launch.py</strong> — Canonical SAR launch (311 lines)</li>
+    <li><strong>SAR_AUTONAV_RUNBOOK.md</strong> — Step-by-step deployment guide</li>
+    <li><strong>SAR_AUTONAV_TEST_MATRIX.md</strong> — Validation test matrix</li>
+    <li class="dir"><strong>scripts/</strong> — 5 shell scripts for testing subsystems</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>🌐 nav2_gps_waypoint_follower <span class="lang">Python</span></h3>
+  <p>GPS waypoint following integration with Nav2. Includes dual EKF navsat launch, Gazebo world, holonomic-ready controller params, WGS84 bridge, and ZED static TF publisher.</p>
+  <ul class="file-list">
+    <li><strong>launch/gps_waypoint_follower.launch.py</strong> — Main GPS nav launch</li>
+    <li><strong>config/nav2_no_map_params.yaml</strong> — Holonomic Nav2 params</li>
+    <li><strong>config/dual_ekf_navsat_params.yaml</strong> — EKF config for GPS</li>
+    <li class="dir"><strong>models/rover/meshes/</strong> — STL mesh files</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>📷 zed-ros2-wrapper <span class="lang">C++</span></h3>
+  <p>Stereolabs ZED camera ROS 2 driver. Provides RGB, depth, point cloud, and GNSS data. Supports ZED, ZED2, ZED2i, ZEDX, and ZEDXm models with full configuration.</p>
+  <ul class="file-list">
+    <li><strong>zed_components/</strong> — Camera component with traversability cost</li>
+    <li><strong>zed_wrapper/</strong> — Launch + URDF + per-model configs</li>
+    <li><strong>zed-ros2-interfaces/</strong> — Custom messages (Skeleton, Object, Plane, etc.)</li>
+    <li class="dir"><strong>config/</strong> — YAML configs for each ZED model</li>
+  </ul>
+</div>
+
+<div class="pkg-card">
+  <h3>🧭 nav2_bringup_copy <span class="lang">Python / C++</span></h3>
+  <p>Portable fork of the standard Nav2 bringup package. Enables environment-independent launch when the system <code>nav2_bringup</code> isn't available. Includes SLAM, localization, and multi-robot launches.</p>
+  <ul class="file-list">
+    <li><strong>launch/</strong> — bringup, navigation, localization, SLAM, rviz launches</li>
+    <li><strong>params/nav2_params.yaml</strong> — Default Nav2 parameters</li>
+    <li class="dir"><strong>worlds/</strong> — Gazebo world files</li>
+  </ul>
+</div>
+
+</div><!-- /pkg-grid -->
+
+<!-- Mission FSM -->
+<h2 class="section-title"><span class="icon">🔄</span> Mission State Machine</h2>
+<div class="info-box">
+  <strong>SAR Mission Flow:</strong> The rover autonomously navigates to GPS waypoints, performs in-place search rotations looking for ArUco markers and objects (mallet/bottle), signals with a 5-second stop when detected (URC rule), then advances to the next waypoint. Recovery handles navigation failures with up to 3 retries before skipping.
+</div>
+
+<table class="fsm-table">
+<thead><tr><th>State</th><th>LED</th><th>Description</th><th>Transitions To</th></tr></thead>
+<tbody>
+<tr><td><span class="state-badge s-idle">IDLE</span></td><td>—</td><td>Waiting for <code>/start_mission</code> trigger</td><td>NAVIGATE</td></tr>
+<tr><td><span class="state-badge s-nav">NAVIGATE</span></td><td>OFF</td><td>Following GPS waypoint via Nav2 FollowGPSWaypoints action</td><td>SEARCH, RECOVER</td></tr>
+<tr><td><span class="state-badge s-search">SEARCH</span></td><td>OFF</td><td>In-place rotation searching for markers/objects (60s timeout)</td><td>SIGNAL, CHECK_NEXT</td></tr>
+<tr><td><span class="state-badge s-signal">SIGNAL</span></td><td>🔵 BLUE</td><td>Stopped for 5 seconds to indicate detection (URC rule)</td><td>CHECK_NEXT</td></tr>
+<tr><td><span class="state-badge s-recover">RECOVER</span></td><td>🔴 RED</td><td>Paused after failure; retries up to 3× then skips waypoint</td><td>NAVIGATE, CHECK_NEXT</td></tr>
+<tr><td><span class="state-badge s-check">CHECK_NEXT</span></td><td>—</td><td>Advances waypoint index; checks if more remain</td><td>NAVIGATE, COMPLETE</td></tr>
+<tr><td><span class="state-badge s-complete">COMPLETE</span></td><td>🟢 GREEN</td><td>All waypoints visited; mission finished</td><td>—</td></tr>
+<tr><td><span class="state-badge s-estop">EMERGENCY_STOP</span></td><td>🔴 RED</td><td>E-stop triggered; all motion halted immediately</td><td>— (terminal)</td></tr>
+</tbody>
+</table>
+
+<!-- Key Topics -->
+<h2 class="section-title"><span class="icon">📡</span> Key ROS 2 Topics</h2>
+<table class="topic-table">
+<thead><tr><th>Topic</th><th>Type</th><th>Publisher</th><th>Subscriber</th></tr></thead>
+<tbody>
+<tr><td>/cmd_vel</td><td>Twist</td><td>Nav2 / Mission FSM</td><td>Swerve Controller</td></tr>
+<tr><td>/detection</td><td>String</td><td>Detector Node</td><td>Mission FSM</td></tr>
+<tr><td>/mission_status</td><td>String</td><td>Mission FSM</td><td>Monitoring</td></tr>
+<tr><td>/led_command</td><td>String</td><td>Mission FSM</td><td>LED Controller</td></tr>
+<tr><td>/wheel_velocities</td><td>Float64MultiArray</td><td>Swerve Controller</td><td>Hardware / Odom</td></tr>
+<tr><td>/steering_angles</td><td>Float64MultiArray</td><td>Swerve Controller</td><td>Hardware / Odom</td></tr>
+<tr><td>/odom</td><td>Odometry</td><td>Swerve Odometry</td><td>EKF</td></tr>
+<tr><td>/gps/fix</td><td>NavSatFix</td><td>GPS Driver</td><td>NavSat Transform</td></tr>
+<tr><td>/odometry/local</td><td>Odometry</td><td>EKF Local</td><td>Mission FSM</td></tr>
+<tr><td>/odometry/global</td><td>Odometry</td><td>EKF Global</td><td>Nav2</td></tr>
+<tr><td>/zed/.../image_rect_color</td><td>Image</td><td>ZED Wrapper</td><td>Detector Node</td></tr>
+<tr><td>/zed/point_cloud/cloud_registered</td><td>PointCloud2</td><td>ZED Wrapper</td><td>Nav2 Costmap</td></tr>
+<tr><td>/start_mission</td><td>Bool</td><td>Operator</td><td>Mission FSM</td></tr>
+<tr><td>/emergency_stop</td><td>Bool</td><td>Operator</td><td>Mission FSM</td></tr>
+</tbody>
+</table>
+
+<!-- Swerve Kinematics -->
+<h2 class="section-title"><span class="icon">⚙️</span> Swerve Drive Kinematics</h2>
+<div class="info-box">
+  <strong>4-Wheel Independent Steering</strong> — Each wheel has independent velocity and steering angle. The inverse kinematics converts (vx, vy, ω) → per-wheel commands enabling holonomic motion: forward, strafe, rotate, and any combination. Steering angle optimization minimizes wheel rotation by choosing between (θ, +v) and (θ+π, −v).
+</div>
+<div class="arch-box"><pre>
+               Inverse Kinematics (cmd_vel → wheels)
+               ══════════════════════════════════════
+  For wheel i at position (xᵢ, yᵢ) from robot center:
+
+    vₓ_wheel = vₓ_robot − ω · yᵢ
+    vᵧ_wheel = vᵧ_robot + ω · xᵢ
+
+    speed_i = √(vₓ² + vᵧ²)
+    angle_i = atan2(vᵧ, vₓ)
+
+            Forward Kinematics (wheels → odometry)
+            ═══════════════════════════════════════
+  Least-squares solution of over-determined system:
+  8 equations (2 per wheel) → 3 unknowns (vx, vy, ω)
+
+     Wheel Layout (0.844m × 0.589m):
+     ┌──────────────────────┐
+     │  [FL]          [FR]  │
+     │        ROVER         │
+     │  [RL]          [RR]  │
+     └──────────────────────┘
+</pre></div>
+
+<!-- Detection Pipeline -->
+<h2 class="section-title"><span class="icon">🔍</span> Detection Pipeline</h2>
+<div class="pkg-grid" style="grid-template-columns:1fr 1fr">
+<div class="pkg-card">
+  <h3>🎯 ArUco Detection</h3>
+  <p>OpenCV ArUco module detects fiducial markers using configurable dictionaries (DICT_4X4_50 default). Returns confidence=1.0 and is checked <strong>before</strong> YOLO for priority.</p>
+</div>
+<div class="pkg-card">
+  <h3>🤖 YOLO Detection</h3>
+  <p>Ultralytics YOLO model (<code>best.pt</code>) detects MALLET and BOTTLE objects with configurable confidence threshold (80%). Class mapping normalizes variant names (e.g., HAMMER→MALLET).</p>
+</div>
+</div>
+<div class="info-box warn">
+  <strong>Frame Rate Control:</strong> Max 10 FPS processing with 1.5s cooldown between duplicate detections to prevent topic flooding.
+</div>
+
+<!-- Tests -->
+<h2 class="section-title"><span class="icon">🧪</span> Test Suites</h2>
+<div class="pkg-grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="pkg-card">
+  <h3>test_mission_transitions</h3>
+  <p>Verifies FSM transition table: emergency stop coverage, disabled manual transitions, detection persistence across state resets.</p>
+</div>
+<div class="pkg-card">
+  <h3>test_sar_static_integration</h3>
+  <p>Validates cross-package contracts: holonomic Nav2 params, mission YAML keys, swerve topic names, perception config, launch file wiring.</p>
+</div>
+<div class="pkg-card">
+  <h3>test_swerve_kinematics</h3>
+  <p>Tests kinematics math: pure forward, pure strafe, and inverse→forward round-trip consistency within ±0.001 tolerance.</p>
+</div>
+</div>
+
+<!-- Hardware -->
+<h2 class="section-title"><span class="icon">🔧</span> Hardware Platform</h2>
+<div class="stats">
+  <div class="stat-card"><div class="num" style="font-size:1.2rem;-webkit-text-fill-color:var(--text)">Alienware Laptop</div><div class="label">Onboard Computer</div></div>
+  <div class="stat-card"><div class="num" style="font-size:1.2rem;-webkit-text-fill-color:var(--text)">ZED 2i / ZEDx</div><div class="label">Stereo Camera</div></div>
+  <div class="stat-card"><div class="num" style="font-size:1.2rem;-webkit-text-fill-color:var(--text)">Jetson Orin NX</div><div class="label">LED GPIO Host</div></div>
+  <div class="stat-card"><div class="num" style="font-size:1.2rem;-webkit-text-fill-color:var(--text)">u-blox GPS</div><div class="label">GNSS Receiver</div></div>
+</div>
+<div class="info-box success">
+  <strong>Quick Start:</strong> <code>ssh autonav@10.249.152.149</code> → <code>cd ros2_ws && colcon build --packages-select rover_autonomy --symlink-install</code> → <code>ros2 launch rover_bringup full_system.launch.py</code>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>NUS Mars Rover — Rover Autonomy Stack · URC 2026 · Generated Walkthrough</p>
+</footer>
+
+</body>
+</html>

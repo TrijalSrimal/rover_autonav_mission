@@ -1,0 +1,16 @@
+camera_detector:
+  ros__parameters:
+    camera_topic: /zed/zed_node/left/image_rect_color
+    detection_topic: /detection
+    status_topic: /perception_status
+
+    # Model should be placed under src/eugene_cv_codes/models/
+    model_path: src/eugene_cv_codes/models/best.pt
+
+    confidence_threshold: 0.80
+    detection_cooldown_sec: 1.5
+    max_frame_rate: 10.0
+
+    enable_aruco: true
+    enable_yolo: true
+    aruco_dictionary: DICT_4X4_50

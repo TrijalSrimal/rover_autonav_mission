@@ -1,0 +1,1125 @@
+<?xml version="1.0" ?>
+<sdf version='1.7'>
+  <model name='rover'>
+    <link name='base_footprint'>
+      <inertial>
+        <pose>0.032643 0.036844 0.39113 0 -0 0</pose>
+        <mass>46.0983</mass>
+        <inertia>
+          <ixx>2.39848</ixx>
+          <ixy>-2.66679</ixy>
+          <ixz>-1.21897</ixz>
+          <iyy>5.2393</iyy>
+          <iyz>-0.656507</iyz>
+          <izz>6.84756</izz>
+        </inertia>
+      </inertial>
+      <collision name='base_footprint_fixed_joint_lump__base_link_collision'>
+        <pose>0 0 0.385 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__left_bar_to_rocker_part_collision_1'>
+        <pose>0 0.2857 0.408 1.5708 -0.112362 -0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_bar_to_rocker_part.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__left_rocker_collision_2'>
+        <pose>0 0.2857 0.408 1.5708 -0.045414 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rocker.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__left_rear_collision_3'>
+        <pose>-0.495171 0.422001 0.158233 -1.57079 0.254586 1e-06</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rear.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__right_bar_to_rocker_part_collision_4'>
+        <pose>0 -0.2857 0.408 1.5708 -0.112362 -0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_bar_to_rocker_part.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__right_rocker_collision_5'>
+        <pose>0 -0.2857 0.408 1.5708 -0.019414 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rocker.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='base_footprint_fixed_joint_lump__right_rear_collision_6'>
+        <pose>-0.485262 -0.421999 0.15863 -1.5708 0.366378 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rear.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
+        <pose>0 0 0.385 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__left_bar_to_rocker_part_visual_1'>
+        <pose>0 0.2857 0.408 1.5708 -0.112362 -0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_bar_to_rocker_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__left_rocker_visual_2'>
+        <pose>0 0.2857 0.408 1.5708 -0.045414 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rocker.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__left_rear_visual_3'>
+        <pose>-0.495171 0.422001 0.158233 -1.57079 0.254586 1e-06</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rear.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__right_bar_to_rocker_part_visual_4'>
+        <pose>0 -0.2857 0.408 1.5708 -0.112362 -0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_bar_to_rocker_part.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__right_rocker_visual_5'>
+        <pose>0 -0.2857 0.408 1.5708 -0.019414 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rocker.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='base_footprint_fixed_joint_lump__right_rear_visual_6'>
+        <pose>-0.485262 -0.421999 0.15863 -1.5708 0.366378 3.14159</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rear.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='base_diff_bar' type='revolute'>
+      <pose relative_to='base_footprint'>0 0 0.69756 1.5718 -0.001381 0.071977</pose>
+      <parent>base_footprint</parent>
+      <child>diff_bar</child>
+      <axis>
+        <xyz>0.015141 0.99989 0</xyz>
+        <limit>
+          <lower>-0.785</lower>
+          <upper>0.785</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='diff_bar'>
+      <pose relative_to='base_diff_bar'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-5.7e-05 0.016199 3e-06 0 -0 0</pose>
+        <mass>0.482449</mass>
+        <inertia>
+          <ixx>0.00192857</ixx>
+          <ixy>6.71351e-07</ixy>
+          <ixz>-2.06326e-05</ixz>
+          <iyy>0.0019711</iyy>
+          <iyz>3.12121e-07</iyz>
+          <izz>0.000129518</izz>
+        </inertia>
+      </inertial>
+      <collision name='diff_bar_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/diff_bar.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='diff_bar_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/diff_bar.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_rocker_to_bogie' type='revolute'>
+      <pose relative_to='base_footprint'>0.227038 0.2857 0.346244 1.57114 -0.026412 -0.013004</pose>
+      <parent>base_footprint</parent>
+      <child>left_bogie</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.075</lower>
+          <upper>0.25</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+      <physics>
+        <ode>
+          <friction>0.6</friction> <!-- Add friction here -->
+        </ode>
+      </physics>
+    </joint>
+    <link name='left_bogie'>
+      <pose relative_to='left_rocker_to_bogie'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.031025 -0.133948 -0.060956 0 -0 0</pose>
+        <mass>2.42402</mass>
+        <inertia>
+          <ixx>0.0103292</ixx>
+          <ixy>0.00248151</ixy>
+          <ixz>2.41563e-05</ixz>
+          <iyy>0.12807</iyy>
+          <iyz>0.000255789</iyz>
+          <izz>0.133081</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_bogie_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_bogie.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='left_bogie_fixed_joint_lump__left_front_collision_1'>
+        <pose>0.21542 -0.193894 -0.1615 -3.14159 -0 -0.347551</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_front.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='left_bogie_fixed_joint_lump__left_middle_collision_2'>
+        <pose>-0.286462 -0.180525 -0.1615 -3.14159 -0 -0.347551</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_middle.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_bogie_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_bogie.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='left_bogie_fixed_joint_lump__left_front_visual_1'>
+        <pose>0.21542 -0.193894 -0.1615 -3.14159 -0 -0.347551</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_front.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='left_bogie_fixed_joint_lump__left_middle_visual_2'>
+        <pose>-0.286462 -0.180525 -0.1615 -3.14159 -0 -0.347551</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_middle.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_front_wheel1' type='revolute'>
+      <pose relative_to='left_bogie'>0.21542 -0.193894 -0.1615 -3.14159 0 -1.20608</pose>
+      <parent>left_bogie</parent>
+      <child>left_front_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_front_wheel'>
+      <pose relative_to='left_front_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.51191e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83304e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_front_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_front_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_front_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_front_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_middle_wheel1' type='revolute'>
+      <pose relative_to='left_bogie'>-0.286462 -0.180525 -0.1615 -3.14159 0 -1.04685</pose>
+      <parent>left_bogie</parent>
+      <child>left_middle_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_middle_wheel'>
+      <pose relative_to='left_middle_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.51191e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83304e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_middle_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_middle_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_middle_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_middle_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='left_rear_wheel1' type='revolute'>
+      <pose relative_to='base_footprint'>-0.495171 0.422001 0.158233 -1.57079 0.890763 7e-06</pose>
+      <parent>base_footprint</parent>
+      <child>left_rear_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_rear_wheel'>
+      <pose relative_to='left_rear_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.51191e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83304e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_rear_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rear_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_rear_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/left_rear_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_rear_wheel1' type='revolute'>
+      <pose relative_to='base_footprint'>-0.485262 -0.421999 0.15863 -1.5708 -0.329023 -3.14159</pose>
+      <parent>base_footprint</parent>
+      <child>right_rear_wheel</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_rear_wheel'>
+      <pose relative_to='right_rear_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.51191e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83305e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_rear_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rear_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_rear_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_rear_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_rocker_to_bogie' type='revolute'>
+      <pose relative_to='base_footprint'>0.229637 -0.3637 0.356749 1.57114 -0.026412 -0.013004</pose>
+      <parent>base_footprint</parent>
+      <child>right_bogie</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.075</lower>
+          <upper>0.25</upper>
+          <effort>0</effort>
+          <velocity>0</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+      <physics>
+        <ode>
+          <friction>0.6</friction> <!-- Add friction here -->
+        </ode>
+      </physics>
+    </joint>
+    <link name='right_bogie'>
+      <pose relative_to='right_rocker_to_bogie'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.031209 -0.142959 -0.023989 0 -0 0</pose>
+        <mass>2.41173</mass>
+        <inertia>
+          <ixx>0.0109965</ixx>
+          <ixy>0.00229736</ixy>
+          <ixz>-3.04252e-05</ixz>
+          <iyy>0.128215</iyy>
+          <iyz>-0.000272916</iyz>
+          <izz>0.133904</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_bogie_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_bogie.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='right_bogie_fixed_joint_lump__right_front_collision_1'>
+        <pose>0.215785 -0.203507 0.076546 0 0 -2.91365</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_front.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='right_bogie_fixed_joint_lump__right_middle_collision_2'>
+        <pose>-0.28612 -0.191039 0.076546 0 0 -2.91365</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_middle.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_bogie_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_bogie.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='right_bogie_fixed_joint_lump__right_front_visual_1'>
+        <pose>0.215785 -0.203507 0.076546 0 0 -2.91365</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_front.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='right_bogie_fixed_joint_lump__right_middle_visual_2'>
+        <pose>-0.28612 -0.191039 0.076546 0 0 -2.91365</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_middle.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_front_wheel1' type='revolute'>
+      <pose relative_to='right_bogie'>0.215785 -0.203507 0.076546 0 0 -2.72488</pose>
+      <parent>right_bogie</parent>
+      <child>right_front_wheel</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_front_wheel'>
+      <pose relative_to='right_front_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.5119e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83304e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_front_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_front_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_front_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_front_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='right_middle_wheel1' type='revolute'>
+      <pose relative_to='right_bogie'>-0.28612 -0.191039 0.076546 0 0 -2.89942</pose>
+      <parent>right_bogie</parent>
+      <child>right_middle_wheel</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_middle_wheel'>
+      <pose relative_to='right_middle_wheel1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-4.2e-05 9e-06 0.002321 0 -0 0</pose>
+        <mass>0.911975</mass>
+        <inertia>
+          <ixx>0.0043335</ixx>
+          <ixy>1.30283e-08</ixy>
+          <ixz>2.5119e-08</ixz>
+          <iyy>0.00433349</iyy>
+          <iyz>1.83304e-08</iyz>
+          <izz>0.00705741</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_middle_wheel_collision'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_middle_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_middle_wheel_visual'>
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://rover/meshes/right_middle_wheel.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <pose>0 0 0 0 -0 0</pose>
+    <plugin name="differential_drive_controller" filename="libgazebo_ros_diff_drive.so">
+
+      <update_rate>30</update_rate>
+
+    <!-- wheels -->
+    <left_joint>left_front_wheel1</left_joint>
+    <right_joint>right_front_wheel1</right_joint>
+
+    <!-- kinematics -->
+    <wheel_separation>0.9</wheel_separation>
+    <wheel_diameter>0.19</wheel_diameter>
+
+    <!-- limits -->
+    <max_wheel_torque>40</max_wheel_torque>
+    <max_wheel_acceleration>3.2</max_wheel_acceleration>
+
+    <!-- Receive velocity commands on this ROS topic -->
+    <command_topic>cmd_vel</command_topic>
+
+    <!-- output -->
+    <!-- When false, publish no wheel odometry data to a ROS topic -->
+    <publish_odom>true</publish_odom>
+
+    <!-- When true, publish coordinate transform from odom to base_footprint -->
+    <!-- I usually use the robot_localization package to publish this transform -->   
+    <publish_odom_tf>false</publish_odom_tf>
+    
+    <!-- When true, publish coordinate transform from base_link to the wheels -->
+    <!-- The robot_state_publisher package is often used to publish this transform -->   
+    <publish_wheel_tf>false</publish_wheel_tf>
+
+    <odometry_topic>odom</odometry_topic>
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_footprint</robot_base_frame>
+
+    <!-- Odometry source, 0 for ENCODER, 1 for WORLD, defaults to WORLD -->
+    <odometry_source>1</odometry_source>
+
+    <!-- Change the ROS topic we will publish the odometry data to -->
+    <ros>
+      <remapping>/tf:=tf</remapping>
+    </ros>
+    </plugin>
+
+    <plugin name="differential_drive_controller2" filename="libgazebo_ros_diff_drive.so">
+
+      <update_rate>30</update_rate>
+
+    <!-- wheels -->
+    <left_joint>left_middle_wheel1</left_joint>
+    <right_joint>right_middle_wheel1</right_joint>
+
+    <!-- kinematics -->
+    <wheel_separation>0.9</wheel_separation>
+    <wheel_diameter>0.19</wheel_diameter>
+
+    <!-- limits -->
+    <max_wheel_torque>40</max_wheel_torque>
+    <max_wheel_acceleration>3.2</max_wheel_acceleration>
+
+    <!-- Receive velocity commands on this ROS topic -->
+    <command_topic>cmd_vel</command_topic>
+
+    <!-- output -->
+    <!-- When false, publish no wheel odometry data to a ROS topic -->
+    <publish_odom>true</publish_odom>
+
+    <!-- When true, publish coordinate transform from odom to base_footprint -->
+    <!-- I usually use the robot_localization package to publish this transform -->   
+    <publish_odom_tf>false</publish_odom_tf>
+    
+    <!-- When true, publish coordinate transform from base_link to the wheels -->
+    <!-- The robot_state_publisher package is often used to publish this transform -->   
+    <publish_wheel_tf>false</publish_wheel_tf>
+
+    <odometry_topic>odom</odometry_topic>
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_footprint</robot_base_frame>
+
+    <!-- Odometry source, 0 for ENCODER, 1 for WORLD, defaults to WORLD -->
+    <odometry_source>1</odometry_source>
+
+    <!-- Change the ROS topic we will publish the odometry data to -->
+    <ros>
+      <remapping>odom:=wheel/odometry</remapping>
+    </ros>
+    </plugin>
+
+    <plugin name="differential_drive_controller3" filename="libgazebo_ros_diff_drive.so">
+
+      <update_rate>30</update_rate>
+
+    <!-- wheels -->
+    <left_joint>left_rear_wheel1</left_joint>
+    <right_joint>right_rear_wheel1</right_joint>
+
+    <!-- kinematics -->
+    <wheel_separation>0.9</wheel_separation>
+    <wheel_diameter>0.19</wheel_diameter>
+
+    <!-- limits -->
+    <max_wheel_torque>40</max_wheel_torque>
+    <max_wheel_acceleration>3.2</max_wheel_acceleration>
+
+    <!-- Receive velocity commands on this ROS topic -->
+    <command_topic>cmd_vel</command_topic>
+
+    <!-- output -->
+    <!-- When false, publish no wheel odometry data to a ROS topic -->
+    <publish_odom>true</publish_odom>
+
+    <!-- When true, publish coordinate transform from odom to base_footprint -->
+    <!-- I usually use the robot_localization package to publish this transform -->   
+    <publish_odom_tf>false</publish_odom_tf>
+    
+    <!-- When true, publish coordinate transform from base_link to the wheels -->
+    <!-- The robot_state_publisher package is often used to publish this transform -->   
+    <publish_wheel_tf>false</publish_wheel_tf>
+
+    <odometry_topic>odom</odometry_topic>
+    <odometry_frame>odom</odometry_frame>
+    <robot_base_frame>base_footprint</robot_base_frame>
+
+    <!-- Odometry source, 0 for ENCODER, 1 for WORLD, defaults to WORLD -->
+    <odometry_source>1</odometry_source>
+
+    <!-- Change the ROS topic we will publish the odometry data to -->
+    <ros>
+      <remapping>odom:=wheel/odometry</remapping>
+    </ros>
+    </plugin>
+
+    <link name="imu_link">
+        <sensor name="tb3_imu" type="imu">
+          <always_on>true</always_on>
+          <update_rate>200</update_rate>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>2e-4</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>2e-4</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>2e-4</stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>1.7e-2</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>1.7e-2</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>1.7e-2</stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+          <plugin name="turtlebot3_imu" filename="libgazebo_ros_imu_sensor.so">
+            <initial_orientation_as_reference>false</initial_orientation_as_reference>
+            <ros>
+              <!-- <namespace>/tb3</namespace> -->
+              <remapping>~/out:=imu</remapping>
+              </ros>
+          </plugin>
+        </sensor>
+      </link>
+
+      <link name="gps_link">
+      <!-- Some weird bug occurs if this joint gets the default inertia -->
+        <inertial>
+          <pose>-0.052 0 0.111 0 0 0</pose>
+          <inertia>
+            <mass>0.001</mass>
+            <ixx>0.001</ixx>
+            <ixy>0.000</ixy>
+            <ixz>0.000</ixz>
+            <iyy>0.001</iyy>
+            <iyz>0.000</iyz>
+            <izz>0.001</izz>
+          </inertia>
+          <mass>0.125</mass>
+        </inertial>
+        <sensor name="tb3_gps" type="gps">
+          <always_on>true</always_on>
+          <update_rate>1</update_rate>
+          <pose>0 0 0 0 0 0</pose>
+          <gps>
+            <position_sensing>
+              <horizontal>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </horizontal>
+              <vertical>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.01</stddev>
+                </noise>
+              </vertical>
+            </position_sensing>
+          </gps>
+          <plugin name="my_gps_plugin" filename="libgazebo_ros_gps_sensor.so">
+            <ros>
+              <remapping>~/out:=/gps/fix</remapping>
+            </ros>
+          </plugin>
+        </sensor>
+      </link>
+
+      <link name="camera_link">
+        <inertial>
+          <pose>0.4 0 0.7 0 0.26 0</pose>
+          <inertia>
+            <ixx>0.001</ixx>
+            <ixy>0.000</ixy>
+            <ixz>0.000</ixz>
+            <iyy>0.001</iyy>
+            <iyz>0.000</iyz>
+            <izz>0.001</izz>
+          </inertia>
+          <mass>0.035</mass>
+        </inertial>
+        <collision name="collision">
+          <pose>0.4 0 0.7 0 0.26 0</pose>
+          <geometry>
+            <box>
+              <size>0.008 0.130 0.022</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <pose>0.4 0 0.7 0 0.26 0</pose> <!-- Pitch of 15 Degrees-->
+
+        <sensor name="intel_realsense_r200_depth" type="depth">
+          <always_on>1</always_on>
+          <update_rate>5</update_rate>
+          <pose>0.064 -0.047 0.107 0 0 0</pose>
+          <camera name="realsense_depth_camera">
+          </camera>
+          <plugin name="intel_realsense_r200_depth_driver" filename="libgazebo_ros_camera.so">
+            <ros>
+            </ros>
+            <camera_name>intel_realsense_r200_depth</camera_name>
+            <frame_name>camera_depth_frame</frame_name>
+            <hack_baseline>0.07</hack_baseline>
+            <min_depth>0.001</min_depth>
+            <max_depth>5.0</max_depth>
+          </plugin>
+        </sensor>
+      </link>
+
+      <link name="realsense_link">
+      <pose relative_to="base_footprint">0.4 0 0.67 0 0.26 0</pose> <!-- Pitch of 15 Degrees-->
+      <visual name="realsense_link_visual">
+        <pose>0 0 0 -1.57 -1.57 -1.57</pose>
+        <geometry>
+          <box>
+            <size>0.02505 0.090 0.025</size>
+          </box>
+        </geometry>
+      </visual>
+      <collision name="realsense_link_collision">
+        <pose>0 0 0 -1.57 0 -1.57</pose>
+        <geometry>
+          <box>
+            <size>0.02505 0.090 0.025</size>
+          </box>
+        </geometry>
+      </collision>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <inertia>
+          <ixx>0.001</ixx>
+          <ixy>0.000</ixy>
+          <ixz>0.000</ixz>
+          <iyy>0.001</iyy>
+          <iyz>0.000</iyz>
+          <izz>0.001</izz>
+        </inertia>
+        <mass>0.0001</mass>
+      </inertial>
+
+      <sensor name="cameradepth" type="depth">
+        <camera name="camera">
+          <horizontal_fov>1.57</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.100</stddev>
+          </noise>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <visualize>0</visualize>
+      </sensor>
+      <sensor name="cameracolor" type="camera">
+        <camera name="camera">
+          <horizontal_fov>1.57</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>RGB_INT8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.007</stddev>
+          </noise>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>30</update_rate>
+        <visualize>1</visualize>
+      </sensor>
+      <sensor name="cameraired1" type="camera">
+        <camera name="camera">
+          <horizontal_fov>1.57</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>L_INT8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.05</stddev>
+          </noise>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>1</update_rate>
+        <visualize>0</visualize>
+      </sensor>
+      <sensor name="cameraired2" type="camera">
+        <camera name="camera">
+          <horizontal_fov>1.57</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>L_INT8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.05</stddev>
+          </noise>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>1</update_rate>
+        <visualize>0</visualize>
+      </sensor>
+    </link>
+
+    <joint name="realsense_joint" type="fixed">
+      <parent>base_footprint</parent>
+      <child>realsense_link</child>
+      <pose>0 0 0 0 0 0</pose>
+    </joint>
+
+    <plugin name="camera" filename="librealsense_gazebo_plugin.so">
+      <prefix>camera</prefix>
+      <depthUpdateRate>30.0</depthUpdateRate>
+      <colorUpdateRate>30.0</colorUpdateRate>
+      <infraredUpdateRate>1.0</infraredUpdateRate>
+      <depthTopicName>aligned_depth_to_color/image_raw</depthTopicName>
+      <depthCameraInfoTopicName>depth/camera_info</depthCameraInfoTopicName>
+      <colorTopicName>color/image_raw</colorTopicName>
+      <colorCameraInfoTopicName>color/camera_info</colorCameraInfoTopicName>
+      <infrared1TopicName>infra1/image_raw</infrared1TopicName>
+      <infrared1CameraInfoTopicName>infra1/camera_info</infrared1CameraInfoTopicName>
+      <infrared2TopicName>infra2/image_raw</infrared2TopicName>
+      <infrared2CameraInfoTopicName>infra2/camera_info</infrared2CameraInfoTopicName>
+      <colorOpticalframeName>camera_color_optical_frame</colorOpticalframeName>
+      <depthOpticalframeName>camera_depth_optical_frame</depthOpticalframeName>
+      <infrared1OpticalframeName>camera_left_ir_optical_frame</infrared1OpticalframeName>
+      <infrared2OpticalframeName>camera_right_ir_optical_frame</infrared2OpticalframeName>
+      <rangeMinDepth>0.3</rangeMinDepth>
+      <rangeMaxDepth>3.0</rangeMaxDepth>
+      <pointCloud>true</pointCloud>
+      <pointCloudTopicName>depth/color/points</pointCloudTopicName>
+      <pointCloudCutoff>0.3</pointCloudCutoff>
+    </plugin>
+
+      <joint name="imu_joint" type="fixed">
+        <parent>base_footprint</parent>
+        <child>imu_link</child>
+        <pose>-0.032 0 0.068 0 0 0</pose>
+        <axis>
+          <xyz>0 0 1</xyz>
+        </axis>
+      </joint>
+
+      <joint name="gps_joint" type="fixed">
+        <parent>base_footprint</parent>
+        <child>gps_link</child>
+        <pose>-0.05 0 0.05 0 0 0</pose>
+        <axis>
+          <xyz>0 0 1</xyz>
+        </axis>
+      </joint>
+
+      <joint name="camera_joint" type="fixed">
+        <parent>base_footprint</parent>
+        <child>camera_link</child>
+        <pose>0.4 0 0.7 0 0 0</pose>
+        <axis>
+          <xyz>0 0 1</xyz>
+        </axis>
+      </joint>
+
+  </model>
+</sdf>

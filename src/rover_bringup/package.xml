@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rover_bringup</name>
+  <version>1.0.0</version>
+  <description>System integration launch files for NUS Mars Rover - URC 2026</description>
+  <maintainer email="siddhant@nus.edu.sg">Siddhant</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+  <!-- Core ROS 2 -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <!-- Our packages -->
+  <exec_depend>swerve_drive_controller</exec_depend>
+  <exec_depend>mission_state_machine</exec_depend>
+  <exec_depend>eugene_cv_codes</exec_depend>
+
+  <!-- Nav2 -->
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_gps_waypoint_follower_demo</exec_depend>
+
+  <!-- Localization -->
+  <exec_depend>robot_localization</exec_depend>
+
+  <!-- TF -->
+  <exec_depend>tf2_ros</exec_depend>
+
+  <!-- Diagnostics -->
+  <exec_depend>diagnostic_aggregator</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

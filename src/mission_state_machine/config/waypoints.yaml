@@ -1,0 +1,81 @@
+# AutoNav Waypoints Configuration
+# =================================
+# 
+# GPS waypoints for URC 2026 AutoNav mission
+# 7 targets/markers to navigate to
+# 
+# Format:
+#   - latitude: decimal degrees (positive = North)
+#   - longitude: decimal degrees (positive = East)
+#   - name: waypoint identifier
+#   - search_radius: area to search for marker (meters)
+#   - search_timeout: max search time at this point (seconds)
+# 
+# Note: Replace with actual competition coordinates!
+# 
+# Author: Siddhant (NUS Mars Rover)
+
+# Competition field coordinates (PLACEHOLDER - get from organizers)
+# Hanksville, Utah area (MDRS vicinity)
+field_origin:
+  latitude: 38.4063
+  longitude: -110.7920
+
+waypoints:
+  # Waypoint 1 - Start area marker
+  - latitude: 38.40630
+    longitude: -110.79200
+    name: "WP1_Start"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 2
+  - latitude: 38.40650
+    longitude: -110.79180
+    name: "WP2"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 3  
+  - latitude: 38.40670
+    longitude: -110.79160
+    name: "WP3"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 4
+  - latitude: 38.40690
+    longitude: -110.79140
+    name: "WP4"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 5
+  - latitude: 38.40710
+    longitude: -110.79120
+    name: "WP5"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 6
+  - latitude: 38.40730
+    longitude: -110.79100
+    name: "WP6"
+    search_radius: 3.0
+    search_timeout: 60.0
+    
+  # Waypoint 7 - Final marker
+  - latitude: 38.40750
+    longitude: -110.79080
+    name: "WP7_Finish"
+    search_radius: 3.0
+    search_timeout: 60.0
+
+# Test waypoints for NUS campus testing
+# Uncomment and modify for local testing
+# test_waypoints:
+#   - latitude: 1.2966
+#     longitude: 103.7764
+#     name: "NUS_Test_1"
+#     search_radius: 2.0
+#     search_timeout: 30.0

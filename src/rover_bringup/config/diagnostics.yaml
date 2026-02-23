@@ -1,0 +1,49 @@
+# Diagnostic Aggregator Configuration
+# =====================================
+#
+# Monitors system health for all subsystems.
+# Displays in rqt_robot_monitor.
+
+diagnostic_aggregator:
+  ros__parameters:
+    
+    # Analysis period
+    pub_rate: 1.0
+    
+    # Analyzers group related diagnostics
+    analyzers:
+      
+      # Drive System
+      drive:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Drive System
+        contains: ['swerve', 'motor', 'wheel', 'odometry']
+        timeout: 5.0
+      
+      # Navigation
+      navigation:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Navigation
+        contains: ['nav2', 'planner', 'controller', 'costmap']
+        timeout: 5.0
+      
+      # Localization
+      localization:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Localization
+        contains: ['ekf', 'gps', 'gnss', 'imu', 'navsat']
+        timeout: 5.0
+      
+      # Mission
+      mission:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Mission
+        contains: ['mission', 'state', 'waypoint']
+        timeout: 5.0
+      
+      # Sensors
+      sensors:
+        type: diagnostic_aggregator/GenericAnalyzer
+        path: Sensors
+        contains: ['camera', 'lidar', 'depth', 'realsense', 'zed']
+        timeout: 5.0
